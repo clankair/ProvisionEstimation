@@ -11,6 +11,8 @@ target/
 **/target/
 dist/
 **/dist/
+.vite/
+**/.vite/
 *.class
 *.jar
 *.war
