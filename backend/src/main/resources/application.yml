@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: township-accrual
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/township_accrual?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true}
+    # 数据库账号密码通过环境变量注入，仓库内不保存明文凭据
+    username: ${DB_USERNAME:<你的数据库账号>}
+    password: ${DB_PASSWORD:<你的数据库密码>}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  mvc:
+    problemdetails:
+      enabled: false
+  jackson:
+    time-zone: Asia/Shanghai
+
+accrual:
+  auth:
+    # 登录令牌有效期（分钟）
+    token-ttl-minutes: 720
+    # 首次启动初始化演示账号时使用的初始密码，通过环境变量 ACCRUAL_DEFAULT_PASSWORD 注入
+    default-password: ${ACCRUAL_DEFAULT_PASSWORD:change_me}
+  import:
+    max-file-size: 5242880
+    max-rows: 5000
+
+logging:
+  level:
+    root: info
+    com.township.accrual: info
